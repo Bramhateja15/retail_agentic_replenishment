@@ -1,0 +1,261 @@
+{
+  "generated_at_utc": "2026-12-22T02:28:36.374494+00:00",
+  "drivers": [
+    {
+      "feature": "oos_hours_lag1",
+      "name": "Stockout hours yesterday",
+      "mean_abs_shap": 0.5551,
+      "when_higher": "raises risk"
+    },
+    {
+      "feature": "oos_days14",
+      "name": "Stockout days, last 14 days",
+      "mean_abs_shap": 0.1774,
+      "when_higher": "raises risk"
+    },
+    {
+      "feature": "rec_lag1",
+      "name": "Sales yesterday",
+      "mean_abs_shap": 0.0946,
+      "when_higher": "raises risk"
+    },
+    {
+      "feature": "oos_days7",
+      "name": "Stockout days, last 7 days",
+      "mean_abs_shap": 0.0773,
+      "when_higher": "raises risk"
+    },
+    {
+      "feature": "first_category_id",
+      "name": "Category level 1",
+      "mean_abs_shap": 0.076,
+      "when_higher": "n/a"
+    },
+    {
+      "feature": "discount",
+      "name": "Price level (1 = no discount)",
+      "mean_abs_shap": 0.071,
+      "when_higher": "lowers risk"
+    },
+    {
+      "feature": "weekday",
+      "name": "Day of week",
+      "mean_abs_shap": 0.0634,
+      "when_higher": "n/a"
+    },
+    {
+      "feature": "rec_mean7",
+      "name": "Average sales, 7 days",
+      "mean_abs_shap": 0.0536,
+      "when_higher": "lowers risk"
+    },
+    {
+      "feature": "store_oos_lag1",
+      "name": "Store stockout rate yesterday",
+      "mean_abs_shap": 0.0511,
+      "when_higher": "raises risk"
+    },
+    {
+      "feature": "avg_temperature_lag1",
+      "name": "Temperature yesterday",
+      "mean_abs_shap": 0.0501,
+      "when_higher": "raises risk"
+    },
+    {
+      "feature": "management_group_id",
+      "name": "Management group",
+      "mean_abs_shap": 0.0463,
+      "when_higher": "n/a"
+    },
+    {
+      "feature": "activity_flag",
+      "name": "Promotion activity",
+      "mean_abs_shap": 0.0449,
+      "when_higher": "raises risk"
+    }
+  ],
+  "in_top5_of_every_window": [
+    "Stockout days, last 14 days",
+    "Stockout days, last 7 days",
+    "Stockout hours yesterday",
+    "Sales yesterday"
+  ],
+  "shap_by_window": {
+    "63-69": {
+      "city_id": 0.02,
+      "management_group_id": 0.0401,
+      "first_category_id": 0.1016,
+      "second_category_id": 0.0292,
+      "third_category_id": 0.0294,
+      "discount": 0.0713,
+      "discount_change": 0.0199,
+      "activity_flag": 0.0564,
+      "holiday_flag": 0.0103,
+      "weekday": 0.0602,
+      "weekend": 0.0092,
+      "oos_hours_lag1": 0.5375,
+      "oos_hours_lag7": 0.022,
+      "oos_days7": 0.0858,
+      "oos_days14": 0.1739,
+      "store_oos_lag1": 0.0475,
+      "precpt_lag1": 0.0399,
+      "avg_temperature_lag1": 0.0343,
+      "avg_humidity_lag1": 0.0211,
+      "avg_wind_level_lag1": 0.019,
+      "rec_lag1": 0.0904,
+      "rec_lag2": 0.0268,
+      "rec_lag7": 0.0338,
+      "rec_lag14": 0.0069,
+      "rec_mean7": 0.0495,
+      "rec_mean14": 0.0244,
+      "rec_mean28": 0.0221,
+      "rec_std7": 0.0472,
+      "rec_same_weekday_mean": 0.0139,
+      "rec_product_lag1": 0.0289
+    },
+    "70-76": {
+      "city_id": 0.0253,
+      "management_group_id": 0.0477,
+      "first_category_id": 0.0758,
+      "second_category_id": 0.0317,
+      "third_category_id": 0.0292,
+      "discount": 0.0842,
+      "discount_change": 0.0247,
+      "activity_flag": 0.0468,
+      "holiday_flag": 0.0128,
+      "weekday": 0.0735,
+      "weekend": 0.0061,
+      "oos_hours_lag1": 0.5601,
+      "oos_hours_lag7": 0.0154,
+      "oos_days7": 0.0761,
+      "oos_days14": 0.1698,
+      "store_oos_lag1": 0.0518,
+      "precpt_lag1": 0.0361,
+      "avg_temperature_lag1": 0.0509,
+      "avg_humidity_lag1": 0.0207,
+      "avg_wind_level_lag1": 0.0161,
+      "rec_lag1": 0.0923,
+      "rec_lag2": 0.0294,
+      "rec_lag7": 0.0337,
+      "rec_lag14": 0.0067,
+      "rec_mean7": 0.0537,
+      "rec_mean14": 0.0237,
+      "rec_mean28": 0.022,
+      "rec_std7": 0.049,
+      "rec_same_weekday_mean": 0.0118,
+      "rec_product_lag1": 0.0309
+    },
+    "77-83": {
+      "city_id": 0.0279,
+      "management_group_id": 0.0478,
+      "first_category_id": 0.0665,
+      "second_category_id": 0.0337,
+      "third_category_id": 0.0333,
+      "discount": 0.0774,
+      "discount_change": 0.0256,
+      "activity_flag": 0.0391,
+      "holiday_flag": 0.0128,
+      "weekday": 0.0571,
+      "weekend": 0.0069,
+      "oos_hours_lag1": 0.5687,
+      "oos_hours_lag7": 0.0181,
+      "oos_days7": 0.0733,
+      "oos_days14": 0.1764,
+      "store_oos_lag1": 0.0572,
+      "precpt_lag1": 0.034,
+      "avg_temperature_lag1": 0.042,
+      "avg_humidity_lag1": 0.0224,
+      "avg_wind_level_lag1": 0.0179,
+      "rec_lag1": 0.0993,
+      "rec_lag2": 0.0288,
+      "rec_lag7": 0.0415,
+      "rec_lag14": 0.0065,
+      "rec_mean7": 0.0588,
+      "rec_mean14": 0.026,
+      "rec_mean28": 0.0264,
+      "rec_std7": 0.0424,
+      "rec_same_weekday_mean": 0.0097,
+      "rec_product_lag1": 0.0253
+    },
+    "84-90": {
+      "city_id": 0.036,
+      "management_group_id": 0.0496,
+      "first_category_id": 0.0601,
+      "second_category_id": 0.0359,
+      "third_category_id": 0.0462,
+      "discount": 0.0511,
+      "discount_change": 0.0287,
+      "activity_flag": 0.0372,
+      "holiday_flag": 0.0088,
+      "weekday": 0.0628,
+      "weekend": 0.0082,
+      "oos_hours_lag1": 0.5543,
+      "oos_hours_lag7": 0.0268,
+      "oos_days7": 0.0741,
+      "oos_days14": 0.1893,
+      "store_oos_lag1": 0.0478,
+      "precpt_lag1": 0.0417,
+      "avg_temperature_lag1": 0.0731,
+      "avg_humidity_lag1": 0.018,
+      "avg_wind_level_lag1": 0.0188,
+      "rec_lag1": 0.0965,
+      "rec_lag2": 0.0311,
+      "rec_lag7": 0.039,
+      "rec_lag14": 0.0088,
+      "rec_mean7": 0.0525,
+      "rec_mean14": 0.0227,
+      "rec_mean28": 0.0237,
+      "rec_std7": 0.0387,
+      "rec_same_weekday_mean": 0.0092,
+      "rec_product_lag1": 0.0269
+    }
+  },
+  "buffer_percent": 17.9,
+  "cost": {
+    "Moving average": {
+      "missed_units": 6842.1,
+      "excess_units": 6700.0,
+      "proven_shortage_on_stockout_days": 5939.4,
+      "normal_days_1to1": 0.3464,
+      "normal_days_2to1": 0.5214,
+      "normal_days_3to1": 0.6964,
+      "incl_proven_shortage_1to1": 0.2843,
+      "incl_proven_shortage_2to1": 0.4709,
+      "incl_proven_shortage_3to1": 0.6574
+    },
+    "XGBoost": {
+      "missed_units": 6081.4,
+      "excess_units": 6057.0,
+      "proven_shortage_on_stockout_days": 5049.7,
+      "normal_days_1to1": 0.3105,
+      "normal_days_2to1": 0.4661,
+      "normal_days_3to1": 0.6216,
+      "incl_proven_shortage_1to1": 0.2509,
+      "incl_proven_shortage_2to1": 0.4133,
+      "incl_proven_shortage_3to1": 0.5758
+    },
+    "XGBoost + buffer": {
+      "missed_units": 3498.3,
+      "excess_units": 10333.3,
+      "proven_shortage_on_stockout_days": 2887.5,
+      "normal_days_1to1": 0.3538,
+      "normal_days_2to1": 0.4433,
+      "normal_days_3to1": 0.5328,
+      "incl_proven_shortage_1to1": 0.244,
+      "incl_proven_shortage_2to1": 0.3372,
+      "incl_proven_shortage_3to1": 0.4304
+    },
+    "XGBoost (corrected)": {
+      "missed_units": 3937.6,
+      "excess_units": 9116.6,
+      "proven_shortage_on_stockout_days": 2724.2,
+      "normal_days_1to1": 0.3339,
+      "normal_days_2to1": 0.4346,
+      "normal_days_3to1": 0.5354,
+      "incl_proven_shortage_1to1": 0.2303,
+      "incl_proven_shortage_2to1": 0.3275,
+      "incl_proven_shortage_3to1": 0.4247
+    }
+  },
+  "breakeven_ratio_normal_days": 1.43
+}

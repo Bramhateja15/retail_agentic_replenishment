@@ -1,0 +1,443 @@
+{
+  "generated_at_utc": "2026-12-22T02:13:41.162446+00:00",
+  "chosen_settings": {
+    "reg": {
+      "Random Forest": {
+        "min_samples_leaf": 5,
+        "max_features": 0.33
+      },
+      "XGBoost": {
+        "max_depth": 7,
+        "n_estimators": 300
+      },
+      "LightGBM": {
+        "num_leaves": 15,
+        "n_estimators": 300
+      }
+    },
+    "clf": {
+      "Random Forest": {
+        "min_samples_leaf": 20,
+        "max_features": 0.33
+      },
+      "XGBoost": {
+        "max_depth": 7,
+        "n_estimators": 150
+      },
+      "LightGBM": {
+        "num_leaves": 63,
+        "n_estimators": 150
+      }
+    }
+  },
+  "tuning": {
+    "demand Random Forest": 0.3115,
+    "demand XGBoost": 0.3083,
+    "demand LightGBM": 0.3081,
+    "stockout Random Forest": 0.6605,
+    "stockout XGBoost": 0.6637,
+    "stockout LightGBM": 0.6644,
+    "news on tuning days": {
+      "without_news": 0.3081,
+      "with_news": 0.3212
+    }
+  },
+  "f1_thresholds": {
+    "Random Forest": 0.3400000000000001,
+    "XGBoost": 0.3400000000000001,
+    "LightGBM": 0.32000000000000006,
+    "Logistic regression": 0.32000000000000006
+  },
+  "stockout_base_rate": {
+    "cv": 0.4294,
+    "final": 0.4158
+  },
+  "cv_demand": {
+    "Seasonal naive": {
+      "WAPE": 0.4442,
+      "MASE": 0.9626,
+      "bias": -0.0069,
+      "shortfall_on_stockout_days": 0.2568
+    },
+    "Moving average": {
+      "WAPE": 0.3539,
+      "MASE": 0.7668,
+      "bias": -0.0037,
+      "shortfall_on_stockout_days": 0.2086
+    },
+    "Moving average (corrected)": {
+      "WAPE": 0.375,
+      "MASE": 0.8127,
+      "bias": 0.1357,
+      "shortfall_on_stockout_days": 0.1236
+    },
+    "Random Forest": {
+      "WAPE": 0.3239,
+      "MASE": 0.7019,
+      "bias": 0.0025,
+      "shortfall_on_stockout_days": 0.1765
+    },
+    "Random Forest (corrected)": {
+      "WAPE": 0.3483,
+      "MASE": 0.7547,
+      "bias": 0.1433,
+      "shortfall_on_stockout_days": 0.0954
+    },
+    "XGBoost": {
+      "WAPE": 0.3172,
+      "MASE": 0.6873,
+      "bias": -0.0006,
+      "shortfall_on_stockout_days": 0.1774
+    },
+    "XGBoost (corrected)": {
+      "WAPE": 0.3411,
+      "MASE": 0.7392,
+      "bias": 0.1353,
+      "shortfall_on_stockout_days": 0.0957
+    },
+    "LightGBM": {
+      "WAPE": 0.3193,
+      "MASE": 0.6918,
+      "bias": -0.0032,
+      "shortfall_on_stockout_days": 0.1779
+    },
+    "LightGBM (corrected)": {
+      "WAPE": 0.343,
+      "MASE": 0.7434,
+      "bias": 0.1342,
+      "shortfall_on_stockout_days": 0.0954
+    },
+    "LightGBM + news": {
+      "WAPE": 0.3246,
+      "MASE": 0.7035,
+      "bias": 0.0016,
+      "shortfall_on_stockout_days": 0.1784
+    },
+    "LightGBM no promotions": {
+      "WAPE": 0.3279,
+      "MASE": 0.7105,
+      "bias": -0.0054,
+      "shortfall_on_stockout_days": 0.1861
+    }
+  },
+  "cv_stockout": {
+    "Last 14 days rate": {
+      "PR_AUC": 0.5787,
+      "F1": null
+    },
+    "Logistic regression": {
+      "PR_AUC": 0.646,
+      "F1": 0.6381
+    },
+    "Random Forest": {
+      "PR_AUC": 0.6704,
+      "F1": 0.6489
+    },
+    "XGBoost": {
+      "PR_AUC": 0.6794,
+      "F1": 0.6499
+    },
+    "LightGBM": {
+      "PR_AUC": 0.6787,
+      "F1": 0.6506
+    },
+    "LightGBM + news": {
+      "PR_AUC": 0.6767,
+      "F1": null
+    },
+    "LightGBM no promotions": {
+      "PR_AUC": 0.6741,
+      "F1": null
+    }
+  },
+  "final_demand": {
+    "Seasonal naive": {
+      "WAPE": 0.4314,
+      "MASE": 1.0321,
+      "bias": -0.0146,
+      "shortfall_on_stockout_days": 0.2267
+    },
+    "Moving average": {
+      "WAPE": 0.3448,
+      "MASE": 0.8249,
+      "bias": -0.0149,
+      "shortfall_on_stockout_days": 0.1891
+    },
+    "Moving average (corrected)": {
+      "WAPE": 0.3632,
+      "MASE": 0.8691,
+      "bias": 0.129,
+      "shortfall_on_stockout_days": 0.1053
+    },
+    "Random Forest": {
+      "WAPE": 0.3126,
+      "MASE": 0.7479,
+      "bias": -0.0217,
+      "shortfall_on_stockout_days": 0.165
+    },
+    "Random Forest (corrected)": {
+      "WAPE": 0.328,
+      "MASE": 0.7849,
+      "bias": 0.121,
+      "shortfall_on_stockout_days": 0.0828
+    },
+    "XGBoost": {
+      "WAPE": 0.3089,
+      "MASE": 0.7391,
+      "bias": -0.0316,
+      "shortfall_on_stockout_days": 0.1678
+    },
+    "XGBoost (corrected)": {
+      "WAPE": 0.3209,
+      "MASE": 0.7678,
+      "bias": 0.1118,
+      "shortfall_on_stockout_days": 0.0834
+    },
+    "LightGBM": {
+      "WAPE": 0.3095,
+      "MASE": 0.7405,
+      "bias": -0.0249,
+      "shortfall_on_stockout_days": 0.1643
+    },
+    "LightGBM (corrected)": {
+      "WAPE": 0.3246,
+      "MASE": 0.7766,
+      "bias": 0.1144,
+      "shortfall_on_stockout_days": 0.0836
+    },
+    "LightGBM + news": {
+      "WAPE": 0.3077,
+      "MASE": 0.7362,
+      "bias": -0.0199,
+      "shortfall_on_stockout_days": 0.1632
+    },
+    "LightGBM no promotions": {
+      "WAPE": 0.3195,
+      "MASE": 0.7645,
+      "bias": -0.0154,
+      "shortfall_on_stockout_days": 0.1676
+    }
+  },
+  "final_stockout": {
+    "Last 14 days rate": {
+      "PR_AUC": 0.537,
+      "F1": null
+    },
+    "Logistic regression": {
+      "PR_AUC": 0.6038,
+      "F1": 0.6299
+    },
+    "Random Forest": {
+      "PR_AUC": 0.6113,
+      "F1": 0.6332
+    },
+    "XGBoost": {
+      "PR_AUC": 0.6289,
+      "F1": 0.6361
+    },
+    "LightGBM": {
+      "PR_AUC": 0.6276,
+      "F1": 0.6378
+    },
+    "LightGBM + news": {
+      "PR_AUC": 0.6217,
+      "F1": null
+    },
+    "LightGBM no promotions": {
+      "PR_AUC": 0.6184,
+      "F1": null
+    }
+  },
+  "H1": {
+    "statistic": -8.649,
+    "p_value": 2.9015266090838946e-09,
+    "days": 28,
+    "new": "XGBoost",
+    "old": "Moving average",
+    "wape_new": 0.3172,
+    "wape_old": 0.3539,
+    "wape_cut_95ci": [
+      0.0325,
+      0.0418
+    ],
+    "final_test_wape_new": 0.3089,
+    "final_test_wape_old": 0.3448,
+    "supported": true
+  },
+  "H2": {
+    "new": "XGBoost",
+    "old": "Logistic regression",
+    "pr_auc_new": 0.6794,
+    "pr_auc_old": 0.646,
+    "gain_95ci": [
+      0.0255,
+      0.0412
+    ],
+    "final_test_new": 0.6289,
+    "final_test_old": 0.6038,
+    "supported": true
+  },
+  "H3": {
+    "main_model": "XGBoost",
+    "supported": false,
+    "by_model": {
+      "Random Forest": {
+        "statistic": 5.311,
+        "p_value": 1.3226218327614949e-05,
+        "days": 28,
+        "new": "Random Forest (corrected)",
+        "old": "Random Forest",
+        "wape_new": 0.3483,
+        "wape_old": 0.3239,
+        "wape_cut_95ci": [
+          -0.0284,
+          -0.0207
+        ],
+        "final_test_wape_new": 0.328,
+        "final_test_wape_old": 0.3126
+      },
+      "XGBoost": {
+        "statistic": 5.635,
+        "p_value": 5.564945193586881e-06,
+        "days": 28,
+        "new": "XGBoost (corrected)",
+        "old": "XGBoost",
+        "wape_new": 0.3411,
+        "wape_old": 0.3172,
+        "wape_cut_95ci": [
+          -0.0284,
+          -0.02
+        ],
+        "final_test_wape_new": 0.3209,
+        "final_test_wape_old": 0.3089
+      },
+      "LightGBM": {
+        "statistic": 5.078,
+        "p_value": 2.4701026869345785e-05,
+        "days": 28,
+        "new": "LightGBM (corrected)",
+        "old": "LightGBM",
+        "wape_new": 0.343,
+        "wape_old": 0.3193,
+        "wape_cut_95ci": [
+          -0.0278,
+          -0.0202
+        ],
+        "final_test_wape_new": 0.3246,
+        "final_test_wape_old": 0.3095
+      }
+    }
+  },
+  "news": {
+    "demand": {
+      "statistic": 2.109,
+      "p_value": 0.044356317414275266,
+      "days": 28,
+      "new": "LightGBM + news",
+      "old": "LightGBM",
+      "wape_new": 0.3246,
+      "wape_old": 0.3193,
+      "wape_cut_95ci": [
+        -0.0065,
+        -0.0044
+      ],
+      "final_test_wape_new": 0.3077,
+      "final_test_wape_old": 0.3095
+    },
+    "stockout_pr_auc_change_95ci": [
+      -0.0036,
+      -0.0001
+    ]
+  },
+  "no_promotions": {
+    "statistic": 9.426,
+    "p_value": 4.964896204897892e-10,
+    "days": 28,
+    "new": "LightGBM no promotions",
+    "old": "LightGBM",
+    "wape_new": 0.3279,
+    "wape_old": 0.3193,
+    "wape_cut_95ci": [
+      -0.0103,
+      -0.0072
+    ],
+    "final_test_wape_new": 0.3195,
+    "final_test_wape_old": 0.3095
+  },
+  "features": {
+    "recorded": [
+      "city_id",
+      "management_group_id",
+      "first_category_id",
+      "second_category_id",
+      "third_category_id",
+      "discount",
+      "discount_change",
+      "activity_flag",
+      "holiday_flag",
+      "weekday",
+      "weekend",
+      "oos_hours_lag1",
+      "oos_hours_lag7",
+      "oos_days7",
+      "oos_days14",
+      "store_oos_lag1",
+      "precpt_lag1",
+      "avg_temperature_lag1",
+      "avg_humidity_lag1",
+      "avg_wind_level_lag1",
+      "rec_lag1",
+      "rec_lag2",
+      "rec_lag7",
+      "rec_lag14",
+      "rec_mean7",
+      "rec_mean14",
+      "rec_mean28",
+      "rec_std7",
+      "rec_same_weekday_mean",
+      "rec_product_lag1"
+    ],
+    "corrected": [
+      "city_id",
+      "management_group_id",
+      "first_category_id",
+      "second_category_id",
+      "third_category_id",
+      "discount",
+      "discount_change",
+      "activity_flag",
+      "holiday_flag",
+      "weekday",
+      "weekend",
+      "oos_hours_lag1",
+      "oos_hours_lag7",
+      "oos_days7",
+      "oos_days14",
+      "store_oos_lag1",
+      "precpt_lag1",
+      "avg_temperature_lag1",
+      "avg_humidity_lag1",
+      "avg_wind_level_lag1",
+      "cor_lag1",
+      "cor_lag2",
+      "cor_lag7",
+      "cor_lag14",
+      "cor_mean7",
+      "cor_mean14",
+      "cor_mean28",
+      "cor_std7",
+      "cor_same_weekday_mean",
+      "cor_product_lag1"
+    ],
+    "news": [
+      "news_china_share",
+      "news_tone_mean",
+      "news_tone_negative_share",
+      "news_food_share",
+      "news_weather_share",
+      "news_prices_share",
+      "news_supply_share"
+    ]
+  },
+  "runtime_minutes": 4.2
+}

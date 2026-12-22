@@ -1,0 +1,87 @@
+{
+  "generated_at_utc": "2026-12-22T01:36:21.340050+00:00",
+  "overall_status": "PASS",
+  "real_stockouts": {
+    "single_block_share": 0.9184,
+    "block_until_close_share": 0.841
+  },
+  "chosen_k": 1,
+  "tuning_wape": {
+    "0.25": 0.2353,
+    "0.5": 0.2265,
+    "1": 0.223,
+    "2": 0.2231,
+    "5": 0.2245,
+    "10": 0.2254
+  },
+  "validation": {
+    "random": {
+      "no correction": {
+        "wape": 0.1247,
+        "bias": -0.1247
+      },
+      "simple share": {
+        "wape": 0.1012,
+        "bias": -0.002
+      },
+      "stable share": {
+        "wape": 0.0976,
+        "bias": -0.0058
+      },
+      "usual demand only": {
+        "wape": 0.4263,
+        "bias": -0.062
+      },
+      "days_tested": 11424,
+      "wape_reduction_vs_no_correction_95ci": [
+        0.0227,
+        0.0307
+      ],
+      "wape_reduction_vs_simple_95ci": [
+        0.0026,
+        0.0045
+      ]
+    },
+    "evening": {
+      "no correction": {
+        "wape": 0.4573,
+        "bias": -0.4573
+      },
+      "simple share": {
+        "wape": 0.2604,
+        "bias": -0.0177
+      },
+      "stable share": {
+        "wape": 0.2236,
+        "bias": -0.0258
+      },
+      "usual demand only": {
+        "wape": 0.4251,
+        "bias": -0.0647
+      },
+      "days_tested": 14166,
+      "wape_reduction_vs_no_correction_95ci": [
+        0.2217,
+        0.2436
+      ],
+      "wape_reduction_vs_simple_95ci": [
+        0.0334,
+        0.0405
+      ]
+    }
+  },
+  "effect_on_train": {
+    "stockout_day_share": 0.455,
+    "recorded_mean_on_stockout_days": 0.914,
+    "corrected_mean_on_stockout_days": 1.3522,
+    "recorded_mean_on_clean_days": 0.9246,
+    "total_demand_increase": 0.2168
+  },
+  "checks": {
+    "never_below_recorded": true,
+    "clean_days_unchanged": true,
+    "no_missing_values": true,
+    "stockout_flag_matches_dataset": true,
+    "rows_unchanged": true
+  }
+}

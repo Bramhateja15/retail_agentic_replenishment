@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-10-21T00:44:02.074740+00:00",
+  "generated_at_utc": "2026-12-22T01:28:11.875177+00:00",
   "overall_status": "PASS",
   "input": {
     "path": "C:\\Masters Project\\retail_agentic_replenishment\\data\\cleaned\\gdelt_cleaned.parquet",
@@ -37,19 +37,30 @@
         "VEGETABLES"
       ],
       "weather": [
+        "BLIZZARD",
         "CYCLONE",
+        "CYCLONES",
         "DROUGHT",
         "DROUGHTS",
         "FLOOD",
+        "FLOODED",
         "FLOODING",
         "FLOODS",
+        "FLOODWATERS",
+        "FROST",
+        "HAIL",
         "HEATWAVE",
+        "HEATWAVES",
         "HURRICANE",
-        "LANDSLIDE",
+        "MONSOON",
+        "RAIN",
         "RAINFALL",
+        "RAINS",
         "SNOW",
+        "SNOWSTORM",
         "STORM",
         "STORMS",
+        "TORNADO",
         "TYPHOON",
         "TYPHOONS",
         "WEATHER"
@@ -74,11 +85,7 @@
         "TRANSPORTATION"
       ]
     },
-    "theme_prefixes": {
-      "weather": [
-        "NATURAL_DISASTER"
-      ]
-    },
+    "theme_prefixes": {},
     "theme_exclusions": {
       "prices": [
         "ECON_HOUSING_PRICES",
@@ -123,7 +130,7 @@
     "news_tone_mean": -0.6111,
     "news_tone_negative_share": 0.547,
     "news_food_share": 0.14,
-    "news_weather_share": 0.1005,
+    "news_weather_share": 0.0598,
     "news_prices_share": 0.2775,
     "news_supply_share": 0.215
   },

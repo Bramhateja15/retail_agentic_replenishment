@@ -1,0 +1,328 @@
+{
+  "generated_at_utc": "2026-12-22T02:26:15.174840+00:00",
+  "note": "Supplementary experiment added after H3 was rejected.",
+  "series_used": 1315,
+  "rows_with_known_truth": 97379,
+  "summary": {
+    "strong link to demand": {
+      "true_demand_normal_days": 0.476,
+      "true_demand_stockout_days": 1.364,
+      "normal_days_only": {
+        "recorded_WAPE": 0.4427,
+        "recorded_bias": 0.1834,
+        "corrected_WAPE": 0.5521,
+        "corrected_bias": 0.3906,
+        "gain": -0.1095,
+        "gain_range": [
+          -0.1101,
+          -0.1087
+        ]
+      },
+      "all_days": {
+        "recorded_WAPE": 0.4597,
+        "recorded_bias": -0.2922,
+        "corrected_WAPE": 0.4133,
+        "corrected_bias": -0.1416,
+        "gain": 0.0464,
+        "gain_range": [
+          0.0457,
+          0.0476
+        ]
+      }
+    },
+    "medium link": {
+      "true_demand_normal_days": 0.539,
+      "true_demand_stockout_days": 1.302,
+      "normal_days_only": {
+        "recorded_WAPE": 0.4534,
+        "recorded_bias": 0.0458,
+        "corrected_WAPE": 0.5104,
+        "corrected_bias": 0.2542,
+        "gain": -0.057,
+        "gain_range": [
+          -0.0589,
+          -0.0555
+        ]
+      },
+      "all_days": {
+        "recorded_WAPE": 0.4636,
+        "recorded_bias": -0.3028,
+        "corrected_WAPE": 0.4142,
+        "corrected_bias": -0.1468,
+        "gain": 0.0494,
+        "gain_range": [
+          0.049,
+          0.0501
+        ]
+      }
+    },
+    "weak link": {
+      "true_demand_normal_days": 0.64,
+      "true_demand_stockout_days": 1.206,
+      "normal_days_only": {
+        "recorded_WAPE": 0.4759,
+        "recorded_bias": -0.136,
+        "corrected_WAPE": 0.4762,
+        "corrected_bias": 0.0836,
+        "gain": -0.0003,
+        "gain_range": [
+          -0.0011,
+          0.0006
+        ]
+      },
+      "all_days": {
+        "recorded_WAPE": 0.4779,
+        "recorded_bias": -0.3332,
+        "corrected_WAPE": 0.4176,
+        "corrected_bias": -0.1564,
+        "gain": 0.0603,
+        "gain_range": [
+          0.0573,
+          0.0621
+        ]
+      }
+    }
+  },
+  "runs": {
+    "strong link to demand": [
+      {
+        "seed": 1,
+        "stockout_day_share": 0.45,
+        "true_demand_normal_days": 0.479,
+        "true_demand_stockout_days": 1.3582,
+        "normal_days_only": {
+          "recorded": {
+            "WAPE": 0.4449,
+            "bias": 0.1847
+          },
+          "corrected": {
+            "WAPE": 0.5536,
+            "bias": 0.3891
+          }
+        },
+        "all_days": {
+          "recorded": {
+            "WAPE": 0.4591,
+            "bias": -0.2904
+          },
+          "corrected": {
+            "WAPE": 0.4134,
+            "bias": -0.1409
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "stockout_day_share": 0.45,
+        "true_demand_normal_days": 0.477,
+        "true_demand_stockout_days": 1.3655,
+        "normal_days_only": {
+          "recorded": {
+            "WAPE": 0.4399,
+            "bias": 0.181
+          },
+          "corrected": {
+            "WAPE": 0.5495,
+            "bias": 0.3879
+          }
+        },
+        "all_days": {
+          "recorded": {
+            "WAPE": 0.4591,
+            "bias": -0.292
+          },
+          "corrected": {
+            "WAPE": 0.4133,
+            "bias": -0.1413
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "stockout_day_share": 0.45,
+        "true_demand_normal_days": 0.472,
+        "true_demand_stockout_days": 1.3678,
+        "normal_days_only": {
+          "recorded": {
+            "WAPE": 0.4432,
+            "bias": 0.1845
+          },
+          "corrected": {
+            "WAPE": 0.5533,
+            "bias": 0.3947
+          }
+        },
+        "all_days": {
+          "recorded": {
+            "WAPE": 0.4608,
+            "bias": -0.2942
+          },
+          "corrected": {
+            "WAPE": 0.4132,
+            "bias": -0.1427
+          }
+        }
+      }
+    ],
+    "medium link": [
+      {
+        "seed": 1,
+        "stockout_day_share": 0.45,
+        "true_demand_normal_days": 0.5421,
+        "true_demand_stockout_days": 1.2965,
+        "normal_days_only": {
+          "recorded": {
+            "WAPE": 0.4544,
+            "bias": 0.0462
+          },
+          "corrected": {
+            "WAPE": 0.5133,
+            "bias": 0.2548
+          }
+        },
+        "all_days": {
+          "recorded": {
+            "WAPE": 0.4645,
+            "bias": -0.3031
+          },
+          "corrected": {
+            "WAPE": 0.4144,
+            "bias": -0.1456
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "stockout_day_share": 0.45,
+        "true_demand_normal_days": 0.5424,
+        "true_demand_stockout_days": 1.3012,
+        "normal_days_only": {
+          "recorded": {
+            "WAPE": 0.4506,
+            "bias": 0.045
+          },
+          "corrected": {
+            "WAPE": 0.5071,
+            "bias": 0.2496
+          }
+        },
+        "all_days": {
+          "recorded": {
+            "WAPE": 0.4624,
+            "bias": -0.301
+          },
+          "corrected": {
+            "WAPE": 0.4133,
+            "bias": -0.1467
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "stockout_day_share": 0.45,
+        "true_demand_normal_days": 0.5323,
+        "true_demand_stockout_days": 1.3098,
+        "normal_days_only": {
+          "recorded": {
+            "WAPE": 0.4552,
+            "bias": 0.0463
+          },
+          "corrected": {
+            "WAPE": 0.5107,
+            "bias": 0.2581
+          }
+        },
+        "all_days": {
+          "recorded": {
+            "WAPE": 0.4639,
+            "bias": -0.3044
+          },
+          "corrected": {
+            "WAPE": 0.4149,
+            "bias": -0.1482
+          }
+        }
+      }
+    ],
+    "weak link": [
+      {
+        "seed": 1,
+        "stockout_day_share": 0.45,
+        "true_demand_normal_days": 0.6429,
+        "true_demand_stockout_days": 1.2029,
+        "normal_days_only": {
+          "recorded": {
+            "WAPE": 0.4766,
+            "bias": -0.1328
+          },
+          "corrected": {
+            "WAPE": 0.477,
+            "bias": 0.0858
+          }
+        },
+        "all_days": {
+          "recorded": {
+            "WAPE": 0.4785,
+            "bias": -0.3308
+          },
+          "corrected": {
+            "WAPE": 0.4171,
+            "bias": -0.153
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "stockout_day_share": 0.45,
+        "true_demand_normal_days": 0.6457,
+        "true_demand_stockout_days": 1.2007,
+        "normal_days_only": {
+          "recorded": {
+            "WAPE": 0.4729,
+            "bias": -0.1364
+          },
+          "corrected": {
+            "WAPE": 0.474,
+            "bias": 0.0817
+          }
+        },
+        "all_days": {
+          "recorded": {
+            "WAPE": 0.4752,
+            "bias": -0.33
+          },
+          "corrected": {
+            "WAPE": 0.4179,
+            "bias": -0.1553
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "stockout_day_share": 0.45,
+        "true_demand_normal_days": 0.6303,
+        "true_demand_stockout_days": 1.2131,
+        "normal_days_only": {
+          "recorded": {
+            "WAPE": 0.4782,
+            "bias": -0.1388
+          },
+          "corrected": {
+            "WAPE": 0.4776,
+            "bias": 0.0834
+          }
+        },
+        "all_days": {
+          "recorded": {
+            "WAPE": 0.48,
+            "bias": -0.3387
+          },
+          "corrected": {
+            "WAPE": 0.4179,
+            "bias": -0.1608
+          }
+        }
+      }
+    ]
+  }
+}
