@@ -1,75 +1,72 @@
-# Retail Agentic Replenishment — Data Foundation
+# Beyond Recorded Sales
 
-MSc Business Analytics Project (BUSI1783), University of Greenwich.
+**Correcting Censored Demand for Machine Learning Forecasting and Stockout Prediction in Fresh Food Retail**
 
-**Project:** Beyond Recorded Sales: Correcting Censored Demand for Machine Learning
-Forecasting and Stockout Prediction in Fresh Food Retail.
+MSc Business Analytics Project (BUSI1783), University of Greenwich
+Bramha Tejeswara Achari Yedurooru, 001524714
 
-## Current scope
-This repository currently contains the **data foundation only**: raw import,
-inspection, validation and cleaning of
+## The problem
+When a fresh product sells out, the till stops recording demand. Forecasts trained on recorded
+sales can therefore be too low, which leads to small orders and more stockouts. This project
+estimates the hidden demand, tests whether that improves forecasts, predicts next-day stockouts
+and explains what drives them.
 
-- **FreshRetailNet-50K** (primary operational retail dataset, Hugging Face
-  `Dingdong-Inc/FreshRetailNet-50K`, CC BY 4.0), and
-- **GDELT 2.0 Global Knowledge Graph** (supporting external news context,
-  joined to the retail data by date only).
+## Main results
+| Question | Result (28 days of cross-validation) |
+|---|---|
+| H1: machine learning beats simple forecasts | Supported. XGBoost WAPE 31.7% vs 35.4% for a 7-day moving average |
+| H2: machine learning predicts stockouts better than logistic regression | Supported. PR-AUC 0.679 vs 0.646 |
+| H3: training on corrected demand improves accuracy | **Not supported** on the planned test. WAPE 34.1% vs 31.7% |
+| RQ2: main stockout driver | Hours out of stock on the previous day |
+| Do national news features help? | No clear benefit in cross-validation |
 
-Forecasting, censored demand correction, modelling and the dashboard are
-added in later phases.
+A supplementary experiment, added after H3 was rejected, used products with known demand. It shows
+that scoring only stockout-free days can hide the benefit of correction: over all days, corrected
+demand gave the lower error (41.4% vs 46.4%, medium setting). H3 remains not supported.
 
-## Pipeline layers
-`data/raw/` → `data/cleaned/` → `data/processed/`
+## Data
+| File | Content | Source |
+|---|---|---|
+| `data/processed/model_base.parquet` | Dataset used for the analysis: 50 stores, 18 cities, 424 products, 97 days, with news features lagged by one day | FreshRetailNet-50K and GDELT |
+| `data/processed/gdelt_daily_china_features.csv` | Daily China news features | GDELT 2.0 Global Knowledge Graph |
 
-Raw data is never modified. Every layer is produced by a dedicated script,
-and every script writes a JSON report to `results/` so each step is auditable.
-Cleaning scripts validate the full dataset first and write nothing if any
-hard check fails.
+- **FreshRetailNet-50K** by Dingdong-Inc, https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K,
+  licence CC BY 4.0. Changes made: 50 stores sampled, two zero-price products removed, news features added.
+- **GDELT Project**, https://www.gdeltproject.org. The features come from a systematic sample of 4 of the
+  96 daily files, so they are shares and averages, not article counts.
 
-## Setup (Windows, VS Code)
+The raw files (about 2.6 GB) are not stored here. Scripts 01 and 02 download them again.
+
+## Run it
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-python config/paths.py          # creates the folder structure
+jupyter notebook notebooks/main_analysis.ipynb
+python -m pytest -q
 ```
+The notebook starts from `model_base.parquet`, so no download is needed.
 
-## Run order
-| Step | Script | Output |
-|---|---|---|
-| 1 | `scripts/01_download_freshretailnet.py` | `data/raw/freshretailnet/`, `results/metadata/freshretailnet_raw_manifest.json` |
-| 2 | `scripts/02_download_gdelt.py` | `data/raw/gdelt/` (412 files), `results/metadata/gdelt_raw_manifest.json` |
-| 3 | `scripts/03_inspect_freshretailnet.py` | `results/inspection/freshretailnet_inspection_report.json` |
-| 4 | `scripts/04_inspect_gdelt.py` | `results/inspection/gdelt_inspection_report.json` |
-| 5 | `scripts/05_clean_freshretailnet.py` | `data/cleaned/freshretailnet_{train,eval}.parquet`, `results/validation/freshretailnet_cleaning_validation.json` |
-| 6 | `scripts/06_validate_gdelt_corpus.py` | `results/inspection/gdelt_full_corpus_validation.json` |
-| 6b | `scripts/06b_diagnose_v2locations.py` | `results/inspection/gdelt_v2locations_failure_modes_report.json` |
-| 6c | `scripts/06c_diagnose_v2locations_row_impact.py` | `results/inspection/gdelt_v2locations_row_impact_report.json` |
-| 7 | `scripts/07_clean_gdelt.py` | `data/cleaned/gdelt_cleaned.parquet`, `results/validation/gdelt_cleaning_validation.json` |
-| 8 | `scripts/08_show_data_quality.py` | `results/data_quality/data_quality_report.json` |
+## Pipeline
+| Script | Purpose |
+|---|---|
+| 01 to 04 | Download and inspect both sources |
+| 05 to 08 | Clean and validate all records |
+| 09 | Daily China news features in China time |
+| 10 | Sample 50 stores, remove giveaway products, join news with a one-day lag |
+| 11 | Correct demand hidden by stockouts and validate it |
+| 12 | Features that use past information only |
+| 13 | Tune, train and test the models (H1, H2, H3) |
+| 14 | Supplementary experiment on H3 (needs the full cleaned data) |
+| 15 | SHAP drivers, cost of errors, figures |
 
-Data files are not committed (see `.gitignore`); the JSON reports are.
+## Rules against data leakage
+1. The correction is learnt from days 1 to 62, before the first test window.
+2. Every sales, stockout, weather and news feature stops at the day before the forecast.
+3. Models are always trained on earlier days than the days they are tested on.
+4. The final 7 days are used once, after all settings were fixed.
 
-## Key results so far
-**FreshRetailNet-50K**
-- Train: 4,500,000 store-product-days, 28 Mar to 25 Jun 2024 (90 days).
-  Eval: 350,000 rows, 26 Jun to 2 Jul 2024 (7 days). 18 cities, 898 stores, 865 products.
-- 0 missing values, 0 duplicate keys, 0 train/eval key overlap, all hourly arrays length 24.
-- `stock_hour6_22_cnt` equals the sum of `hours_stock_status[6:22]` on every row
-  (1 = out of stock), so the opening window is 06:00 to 22:00 (16 hours).
-- 44.3% of train store-product-days have at least one stockout hour.
-- Discount anomalies kept unchanged and flagged: 34 rows above 1.0
-  (`discount_above_reference`) and rows equal to 0.0 (`discount_zero`).
-
-**GDELT 2.0 GKG**
-- 412 raw files: 4 snapshots per day (00, 06, 12, 18 UTC) from 25 Mar to 5 Jul 2024
-  (FreshRetailNet period plus a 3-day buffer). This is a systematic sample of 4 of
-  the 96 daily files, so later daily features use shares and averages, not counts.
-- 606,981 records, all 27 fields present, unique record IDs, valid dates and tone.
-- 307 records (0.05%) contain malformed V2Locations blocks; kept and flagged.
-
-## Data leakage rules (apply to all later phases)
-1. No statistic is calculated across the train/eval split during cleaning.
-2. The eval split is the final untouched test set; it is not used for any fitting or tuning.
-3. GDELT timestamps (UTC) are converted to China time (Asia/Shanghai) before daily
-   aggregation, and news is joined with a one-day lag.
-4. Lag and rolling features use previous days only.
+## Note on zero discounts
+Early reports in `results/` label rows with discount = 0 as "likely missing". Later analysis showed that
+almost all of them belong to two products that are priced at zero nearly every day and sell far more than
+average. They look like giveaway items and are removed in script 10.

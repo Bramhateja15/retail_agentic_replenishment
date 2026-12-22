@@ -76,4 +76,7 @@ results/inspection/*
 # ============================================================
 
 .DS_Store
-.vscode/
+.vscode/
+# Analysis dataset, required in the repository
+!data/processed/model_base.parquet
+!data/processed/gdelt_daily_china_features.csv

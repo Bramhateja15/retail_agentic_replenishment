@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T02:13:41.162446+00:00",
+  "generated_at_utc": "2026-12-22T03:01:15.798431+00:00",
   "chosen_settings": {
     "reg": {
       "Random Forest": {
@@ -283,7 +283,7 @@
     "by_model": {
       "Random Forest": {
         "statistic": 5.311,
-        "p_value": 1.3226218327614949e-05,
+        "p_value": 1.322621832761491e-05,
         "days": 28,
         "new": "Random Forest (corrected)",
         "old": "Random Forest",
@@ -439,5 +439,5 @@
       "news_supply_share"
     ]
   },
-  "runtime_minutes": 4.2
+  "runtime_minutes": 5.2
 }
